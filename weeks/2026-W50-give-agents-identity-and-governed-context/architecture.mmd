@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph Agents
+    A1[Agentforce agent]
+    A2[Third-party assistant]
+    A3[Custom agent]
+  end
+  IdP[Agent identity<br/>Salesforce Agent Identity / Entra / Okta]
+  GW[Omni Gateway<br/>authn + MCP ABAC + Global Access]
+  subgraph Tools
+    T1[Salesforce via Headless Toolkit]
+    T2[Informatica MDM MCP Server]
+    T3[APIs exposed as MCP servers]
+  end
+  CTX[Context<br/>Agent Memory + Context Assembly]
+  REG[Agent Fabric registry + scanners]
+  A1 & A2 & A3 -->|1. authenticate| IdP
+  A1 & A2 & A3 -->|2. tool call + identity token| GW
+  GW -->|3. allow / deny per tool| T1 & T2 & T3
+  T1 & T2 --> CTX
+  REG -. discovers .-> A1 & A2 & A3 & T3

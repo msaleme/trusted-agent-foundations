@@ -1,0 +1,11 @@
+{
+  "runs": [
+    {
+      "week": "2026-W50",
+      "date": "2026-12-13",
+      "slug": "give-agents-identity-and-governed-context",
+      "topic": "Agents need their own identity and a governed shared context, across every vendor",
+      "tags": ["agent-identity", "MCP", "governance", "master-data", "context"]
+    }
+  ]
+}
